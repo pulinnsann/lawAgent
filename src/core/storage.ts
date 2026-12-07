@@ -414,7 +414,10 @@ export class AppStore {
   }
 
   listContractDrafts(): ContractDraftSummary[] {
-    return this.rows('SELECT id,title,language,model_id,created_at FROM contract_drafts WHERE workspace_id=? ORDER BY created_at DESC,id LIMIT 100', [this.workspaceId]).map(row => ({
+    return this.rows(`SELECT g.id,g.title,g.language,g.model_id,g.created_at FROM contract_drafts g WHERE g.workspace_id=?
+      AND COALESCE((SELECT e.action FROM audit_events e WHERE e.workspace_id=g.workspace_id AND e.entity_type='contract_draft' AND e.entity_id=g.id
+        AND e.action IN ('deleted','restored') ORDER BY e.rowid DESC LIMIT 1),'restored')<>'deleted'
+      ORDER BY g.created_at DESC,g.id LIMIT 100`, [this.workspaceId]).map(row => ({
       id: String(row.id), title: String(row.title), language: row.language as ContractDraftSummary['language'], modelId: String(row.model_id), createdAt: String(row.created_at),
     }));
   }
@@ -426,6 +429,20 @@ export class AppStore {
     const draft = this.findContractDraft(id);
     if (!draft) throw new Error('合同草稿不存在或不属于当前工作空间。');
     return draft;
+  }
+  isContractDraftDeleted(id: string): boolean {
+    return this.rows("SELECT action FROM audit_events WHERE workspace_id=? AND entity_type='contract_draft' AND entity_id=? AND action IN ('deleted','restored') ORDER BY rowid DESC LIMIT 1", [this.workspaceId, id])[0]?.action === 'deleted';
+  }
+  async setContractDraftDeleted(id: string, deleted: boolean, beforeChange?: () => void): Promise<{ draftId: string; deleted: boolean }> {
+    return this.transaction(() => {
+      beforeChange?.();
+      this.getContractDraft(id); // Preserve immutable content and reject other workspaces.
+      if (this.isContractDraftDeleted(id) !== deleted) {
+        this.rows('INSERT INTO audit_events(id,workspace_id,entity_type,entity_id,action,actor_kind,actor_label,detail_json,created_at) VALUES(?,?,?,?,?,?,?,?,?)',
+          [randomUUID(), this.workspaceId, 'contract_draft', id, deleted ? 'deleted' : 'restored', 'user', '法务', json({ draftId: id, deleted, retention: 'manual_restore_no_auto_purge' }), now()]);
+      }
+      return { draftId: id, deleted };
+    });
   }
   async saveContractDraft(draft: ContractDraft): Promise<void> {
     // Persist only explicit generation fields; model settings and credentials

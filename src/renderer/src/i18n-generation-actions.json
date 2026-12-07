@@ -1,0 +1,21 @@
+{
+  "删除当前生成合同": { "en": "Delete current draft", "th": "ลบร่างสัญญาปัจจุบัน" },
+  "确认删除当前生成合同": { "en": "Confirm deletion of current draft", "th": "ยืนยันการลบร่างสัญญาปัจจุบัน" },
+  "删除《{v0}》？": { "en": "Delete “{v0}”?", "th": "ลบ “{v0}” หรือไม่?" },
+  "将从草稿列表移除，可撤销恢复。已导出的 Word 文件和已加入工作台的审核合同会保留。": { "en": "Remove this draft from the list. You can undo this. Exported Word files and contracts already added to the workbench are kept.", "th": "นำร่างนี้ออกจากรายการ โดยสามารถยกเลิกการลบได้ ไฟล์ Word ที่ส่งออกแล้วและสัญญาที่เพิ่มในพื้นที่ทำงานจะยังคงอยู่" },
+  "暂不删除": { "en": "Keep draft", "th": "เก็บร่างไว้" },
+  "确认删除": { "en": "Delete draft", "th": "ยืนยันการลบ" },
+  "正在删除…": { "en": "Deleting…", "th": "กำลังลบ…" },
+  "已删除《{v0}》": { "en": "Deleted “{v0}”", "th": "ลบ “{v0}” แล้ว" },
+  "撤销删除": { "en": "Undo deletion", "th": "ยกเลิกการลบ" },
+  "正在恢复…": { "en": "Restoring…", "th": "กำลังกู้คืน…" },
+  "当前生成合同已从草稿列表删除，可撤销恢复。": { "en": "The current contract draft was removed from the list. You can undo the deletion.", "th": "นำร่างสัญญาปัจจุบันออกจากรายการแล้ว โดยสามารถยกเลิกการลบได้" },
+  "生成合同已恢复。": { "en": "The contract draft was restored.", "th": "กู้คืนร่างสัญญาแล้ว" },
+  "未能确认删除结果，请刷新草稿列表后重试。": { "en": "Deletion could not be confirmed. Refresh the draft list and try again.", "th": "ไม่สามารถยืนยันผลการลบได้ โปรดรีเฟรชรายการร่างแล้วลองอีกครั้ง" },
+  "未能确认恢复结果，请刷新草稿列表后重试。": { "en": "Restoration could not be confirmed. Refresh the draft list and try again.", "th": "ไม่สามารถยืนยันผลการกู้คืนได้ โปรดรีเฟรชรายการร่างแล้วลองอีกครั้ง" },
+  "请选择有效的生成合同草稿。": { "en": "Select a valid generated contract draft.", "th": "โปรดเลือกร่างสัญญาที่สร้างไว้และใช้งานได้" },
+  "应用正在关闭或操作已取消，草稿未变更。": { "en": "The app is closing or the operation was cancelled. The draft was not changed.", "th": "แอปกำลังปิดหรือยกเลิกการดำเนินการแล้ว ร่างสัญญาไม่มีการเปลี่ยนแปลง" },
+  "请等待当前生成、审核准备或导出操作完成，再删除或恢复草稿。": { "en": "Wait for generation, review preparation or export to finish before deleting or restoring a draft.", "th": "โปรดรอให้การสร้าง การเตรียมตรวจสัญญา หรือการส่งออกเสร็จสิ้นก่อนลบหรือกู้คืนร่าง" },
+  "这份生成合同草稿已删除，可先恢复后再使用。": { "en": "This contract draft was deleted. Restore it before using it again.", "th": "ลบร่างสัญญานี้แล้ว โปรดกู้คืนก่อนใช้งานอีกครั้ง" },
+  "这份生成合同草稿已删除。请恢复原草稿，或重新生成一份新合同。": { "en": "This contract draft was deleted. Restore it or generate a new contract.", "th": "ลบร่างสัญญานี้แล้ว โปรดกู้คืนร่างเดิมหรือสร้างสัญญาใหม่" }
+}

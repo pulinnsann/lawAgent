@@ -61,5 +61,18 @@
 .generation-footer > div:last-child { display: flex; align-items: center; justify-content: space-between; gap: 14px; }
 .generation-footer > div:last-child > p { flex: 1; color: #99aa86; font-size: 10px; line-height: 1.8; min-width: 0; }
 .generation-footer .button { flex-shrink: 0; font-size: 11px; }
+.generation-footer-actions { display: flex; align-items: center; justify-content: flex-end; flex-wrap: wrap; gap: 9px; min-width: 0; }
+.generation-footer .generation-delete-button { color: #a44b41; border-color: #dfb5ae; background: #fff8f5; }
+.generation-footer .generation-delete-button:hover:not(:disabled) { background: #fbe8e2; }
+.generation-delete-confirm { padding: 12px 14px; margin-bottom: 12px; border: 1px solid #dfb5ae; border-radius: 6px; background: #fff8f5; color: #85483f; }
+.generation-delete-confirm p { margin: 0; font-size: 12px; overflow-wrap: anywhere; }
+.generation-delete-confirm small { display: block; margin-top: 7px; font-size: 11px; line-height: 1.8; overflow-wrap: anywhere; }
+.generation-delete-confirm > div { display: flex; justify-content: flex-end; flex-wrap: wrap; gap: 9px; margin-top: 10px; }
+.generation-delete-confirm .generation-delete-button { border: 1px solid #a44b41; background: #a44b41; color: #fff; }
+.generation-delete-confirm .generation-delete-button:hover:not(:disabled) { border-color: #8f3e35; background: #8f3e35; }
+.generation-deleted { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 10px; font-size: 11px; color: #607f4d; }
+.generation-deleted > span { min-width: 0; overflow-wrap: anywhere; }
+.generation-deleted > button { display: inline-flex; align-items: center; gap: 5px; flex-shrink: 0; }
+@media (max-width: 480px) { .generation-footer-actions { width: 100%; } .generation-footer-actions > .button { flex: 1 1 100%; } }
 @media (max-width: 900px) { .generation-layout { grid-template-columns: minmax(0, 1fr); gap: 23px; } .generation-history { max-height: 170px; } .generation-empty { min-height: 220px; } }
 @media (max-width: 480px) { .generation-overlay { padding: 0; } .generation-panel { width: 100%; height: 100dvh; max-height: 100dvh; border-radius: 0; border-left: 0; border-right: 0; } .generation-heading { padding: 17px 16px 14px; } .generation-heading h2 { font-size: 17px; } .generation-body { padding: 17px 16px; } .generation-draft { padding: 15px; } .generation-draft > h3 { font-size: 17px; } .generation-footer { padding: 12px 16px 15px; } .generation-footer > div:last-child { flex-wrap: wrap; gap: 10px; } .generation-footer > div:last-child > p { flex-basis: 100%; } .generation-footer .button { width: 100%; } .generation-actions > .button { flex: 1 1 auto; } }

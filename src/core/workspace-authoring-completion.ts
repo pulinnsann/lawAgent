@@ -72,7 +72,7 @@ export async function assertAuthoringExport(deps:AuthoringDeps,input:{id?:string
 }
 async function runAuthoringCommandImpl(action:string,payload:unknown,deps:AuthoringDeps):Promise<unknown>{
  switch(action){
- case 'library.authoring.prepareDescription': {const p=checked(z.object({draftId:uuid,actorLabel:line(80)}).strict(),payload);return prepare(deps,deps.store.getContractDraft(p.draftId),{kind:'description',draftId:p.draftId},p.actorLabel);}
+ case 'library.authoring.prepareDescription': {const p=checked(z.object({draftId:uuid,actorLabel:line(80)}).strict(),payload);return prepare(deps,deps.service.getContractDraft(p.draftId),{kind:'description',draftId:p.draftId},p.actorLabel);}
  case 'library.authoring.prepareTemplate': {const p=checked(z.object({input:z.unknown(),actorLabel:line(80)}).strict(),payload);const rendered=await runLibraryCommand('library.template.render',p.input,deps) as TemplateRenderResult;return prepare(deps,rendered.draft,{kind:'template',draftId:rendered.draft.id,...((p.input as {projectId?:string|null}).projectId?{projectId:(p.input as {projectId:string}).projectId}:{}),templateSnapshot:rendered.sourceSnapshot},p.actorLabel,Buffer.from(rendered.docxBase64,'base64'));}
  case 'library.authoring.get': {const p=checked(z.object({id:uuid}).strict(),payload);return getAuthoringCaseView(deps,p.id);}
  case 'library.authoring.list': return (deps.assets.list(AUTHORING_KIND) as AuthoringCaseAsset[]).map(value=>({id:value.id,revision:value.revision,title:value.body.draft.title,origin:value.body.origin.kind,contentSha256:value.body.contentSha256,updatedAt:value.updatedAt}));
